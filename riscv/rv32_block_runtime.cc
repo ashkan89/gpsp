@@ -54,6 +54,10 @@ extern u32 gpsp_rv32_branch_cache[];
 static bool block_ready;
 static uint64_t executed_blocks;
 static uint64_t interpreted_steps;
+extern "C" uint64_t gpsp_rv32_block_execution_count(void)
+{
+  return block_ready ? executed_blocks : 0;
+}
 #if defined(GPSP_BENCHMARK)
 static uint64_t interpreted_runs;
 static struct gpsp_rv32_phase_cycles phase_cycles;

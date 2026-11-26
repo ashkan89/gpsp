@@ -15,6 +15,8 @@ extern "C" {
 #endif
 
 bool gpsp_rv32_block_init(void);
+// Retro-Go smoke-test probe; counts completed native blocks while JIT is ready.
+uint64_t gpsp_rv32_block_execution_count(void);
 void gpsp_rv32_block_deinit(void);
 bool gpsp_rv32_block_sync(void *begin, void *end);
 
